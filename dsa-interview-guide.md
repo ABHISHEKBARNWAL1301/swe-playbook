@@ -337,14 +337,16 @@ Return the element that appears more than `n/2` times. · [LeetCode](https://lee
 ```python
 class Solution:
     def majorityElement(self, nums: List[int]) -> int:
-        candidate, count = 0,  0
-
+        majority, count = nums[0], 0
         for num in nums:
             if count == 0:
-                candidate = num
-            count += 1 if num == candidate else -1
+                majority = num
+            if num == majority:
+                count +=1
+            else:
+                count -=1
 
-        return candidate
+        return majority
 ```
 
 **Idea:** Boyer–Moore voting: a different element cancels one vote of the candidate; the true majority survives. O(n) time, O(1) space. Simpler: sort and return `nums[n // 2]` in O(n log n).
