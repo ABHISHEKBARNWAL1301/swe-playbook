@@ -187,7 +187,7 @@ Related: [Python interview reference](python.md) (containers, complexity of buil
 - **Advanced topics** — bit manipulation, number theory, string matching, range queries, advanced graph and DP techniques, ordered sets, randomized algorithms. These separate a "hire" from a "strong hire" at companies with harder rounds, and they appear regularly in online assessments.
 - **Pattern recognition cheat sheet** — the last chapter maps problem signals ("sorted array", "k largest", "all subsets") to the technique and chapter.
 
-Each pattern section follows the same arc: the idea → a template → variants → problems. Every problem has a one-line statement and a LeetCode link. ✅ means it has a worked solution (my own accepted NeetCode submission, lightly cleaned, plus the idea and complexity); ⬜ means not solved yet, with a hint where one helps. Each problem lives under the one pattern it teaches best; other sections point to it with a "see §x.y" line. Solve the problems; reading templates alone doesn't stick.
+Each pattern section follows the same arc: the idea → a template → variants → problems. Every problem has a one-line statement and a LeetCode link. ✅ means it has a worked solution (my own accepted NeetCode submission, lightly cleaned, plus the idea and complexity); ⬜ means not solved yet, with a hint where one helps. ⭐ marks the ~60 most-asked problems: do those first. Each problem lives under the one pattern it teaches best; other sections point to it with a "see §x.y" line. Solve the problems; reading templates alone doesn't stick.
 
 ### 1.2 How to approach a problem in the interview
 
@@ -310,8 +310,6 @@ Single-pass tricks, in-place rewrites, and clever index/value math. Good for bui
 
 #### Problems
 
-**Easy**
-
 ##### ✅ Concatenation of Array
 
 Return `nums` followed by itself (length `2n`). · [LeetCode](https://leetcode.com/problems/concatenation-of-array/)
@@ -324,11 +322,54 @@ class Solution:
 
 **Idea:** List concatenation. O(n) time and space.
 
-##### ⬜ Max Consecutive Ones
+##### ✅ ⭐ Best Time to Buy and Sell Stock
+
+Max profit from one buy followed by one later sell. · [LeetCode](https://leetcode.com/problems/best-time-to-buy-and-sell-stock/)
+
+```python
+class Solution:
+    def maxProfit(self, prices: List[int]) -> int:
+        minm, profit = float(math.inf), 0
+        for price in prices:
+            minm = min(minm, price)
+            profit = max(profit, price-minm)
+
+        return profit
+```
+
+**Idea:** Track the cheapest price so far; the best sell today is `price - min_so_far`. O(n) time, O(1) space.
+
+##### ⬜ Rotate Array
+
+Rotate the array right by `k` steps, in place. · [LeetCode](https://leetcode.com/problems/rotate-array/)
+
+**Solution:** _not solved yet_ · hint: reverse all, then reverse the first k and the rest
+
+##### ✅ Max Consecutive Ones
 
 Longest run of 1s in a binary array. · [LeetCode](https://leetcode.com/problems/max-consecutive-ones/)
 
-**Solution:** _not solved yet_ · hint: running counter, reset on 0
+```python
+class Solution:
+    def findMaxConsecutiveOnes(self, nums: List[int]) -> int:
+        res, curr = 0, 0
+        for num in nums:
+            if num == 1:
+                curr += 1
+            else:
+                res = max(res, curr)
+                curr = 0
+
+        return max(res, curr)
+```
+
+**Idea:** Running counter that resets on a 0; the final `max(res, curr)` catches a run that reaches the end. O(n) time, O(1) space.
+
+##### ⬜ First Missing Positive
+
+Smallest missing positive integer in O(n) time, O(1) space. · [LeetCode](https://leetcode.com/problems/first-missing-positive/)
+
+**Solution:** _not solved yet_ · hint: cyclic sort: put each value `v` at index `v - 1`
 
 ##### ✅ Majority Element
 
@@ -351,22 +392,11 @@ class Solution:
 
 **Idea:** Boyer–Moore voting: a different element cancels one vote of the candidate; the true majority survives. O(n) time, O(1) space. Simpler: sort and return `nums[n // 2]` in O(n log n).
 
-##### ✅ Best Time to Buy and Sell Stock
+##### ⬜ Next Permutation
 
-Max profit from one buy followed by one later sell. · [LeetCode](https://leetcode.com/problems/best-time-to-buy-and-sell-stock/)
+Rearrange into the next lexicographically larger permutation, in place. · [LeetCode](https://leetcode.com/problems/next-permutation/)
 
-```python
-class Solution:
-    def maxProfit(self, prices: List[int]) -> int:
-        minm, profit = float(math.inf), 0
-        for price in prices:
-            minm = min(minm, price)
-            profit = max(profit, price-minm)
-
-        return profit
-```
-
-**Idea:** Track the cheapest price so far; the best sell today is `price - min_so_far`. O(n) time, O(1) space.
+**Solution:** _not solved yet_ · hint: find the first dip from the right, swap with the next larger value, reverse the suffix
 
 ##### ⬜ Find All Numbers Disappeared in an Array
 
@@ -374,33 +404,11 @@ Values are in `1..n`; return the ones that never appear. · [LeetCode](https://l
 
 **Solution:** _not solved yet_ · hint: mark seen values in place by negating `nums[abs(x) - 1]`
 
-**Medium**
-
 ##### ⬜ Majority Element II
 
 Return all elements that appear more than `n/3` times. · [LeetCode](https://leetcode.com/problems/majority-element-ii/)
 
 **Solution:** _not solved yet_ · hint: Boyer–Moore with two candidates, then verify the counts
-
-##### ⬜ Rotate Array
-
-Rotate the array right by `k` steps, in place. · [LeetCode](https://leetcode.com/problems/rotate-array/)
-
-**Solution:** _not solved yet_ · hint: reverse all, then reverse the first k and the rest
-
-##### ⬜ Next Permutation
-
-Rearrange into the next lexicographically larger permutation, in place. · [LeetCode](https://leetcode.com/problems/next-permutation/)
-
-**Solution:** _not solved yet_ · hint: find the first dip from the right, swap with the next larger value, reverse the suffix
-
-**Hard**
-
-##### ⬜ First Missing Positive
-
-Smallest missing positive integer in O(n) time, O(1) space. · [LeetCode](https://leetcode.com/problems/first-missing-positive/)
-
-**Solution:** _not solved yet_ · hint: cyclic sort: put each value `v` at index `v - 1`
 
 ### 3.2 Pattern 1: Prefix Sums
 
@@ -442,7 +450,7 @@ Index where the sum to the left equals the sum to the right. · [LeetCode](https
 
 **Solution:** _not solved yet_ · hint: left sum vs `total - left - nums[i]`
 
-##### ✅ Subarray Sum Equals K
+##### ✅ ⭐ Subarray Sum Equals K
 
 Count subarrays whose sum is exactly `k`. · [LeetCode](https://leetcode.com/problems/subarray-sum-equals-k/)
 
@@ -463,7 +471,7 @@ class Solution:
 
 **Idea:** A subarray `(j, i]` sums to `k` when `prefix[i] - prefix[j] == k`. Count how often each prefix sum has appeared and add `count[prefix - k]` at every step. Seed `count[0] = 1` for subarrays that start at index 0. O(n) time and space. Works with negatives, which sliding window doesn't.
 
-##### ✅ Product of Array Except Self
+##### ✅ ⭐ Product of Array Except Self
 
 `ans[i]` = product of every element except `nums[i]`, without division. · [LeetCode](https://leetcode.com/problems/product-of-array-except-self/)
 
@@ -556,7 +564,7 @@ Sorted array: return 1-based indices of two numbers that sum to `target`. · [Le
 
 **Solution:** _not solved yet_
 
-##### ✅ 3Sum
+##### ✅ ⭐ 3Sum
 
 All unique triplets that sum to 0. · [LeetCode](https://leetcode.com/problems/3sum/)
 
@@ -597,13 +605,13 @@ All unique quadruplets that sum to `target`. · [LeetCode](https://leetcode.com/
 
 **Solution:** _not solved yet_ · hint: two nested loops + two pointers, skip duplicates
 
-##### ⬜ Container With Most Water
+##### ⬜ ⭐ Container With Most Water
 
 Two lines that hold the most water. · [LeetCode](https://leetcode.com/problems/container-with-most-water/)
 
 **Solution:** _not solved yet_ · hint: always move the shorter side inward
 
-##### ⬜ Trapping Rain Water
+##### ⬜ ⭐ Trapping Rain Water
 
 Total water trapped between bars. · [LeetCode](https://leetcode.com/problems/trapping-rain-water/)
 
@@ -789,7 +797,7 @@ def length_of_longest_substring(s):
 
 #### Problems
 
-##### ⬜ Longest Substring Without Repeating Characters
+##### ⬜ ⭐ Longest Substring Without Repeating Characters
 
 Length of the longest substring with no repeated character. · [LeetCode](https://leetcode.com/problems/longest-substring-without-repeating-characters/)
 
@@ -819,7 +827,7 @@ Count subarrays with product < `k`. · [LeetCode](https://leetcode.com/problems/
 
 **Solution:** _not solved yet_ · hint: each right end adds `r - l + 1` subarrays
 
-##### ⬜ Minimum Window Substring
+##### ⬜ ⭐ Minimum Window Substring
 
 Smallest window of `s` that contains every char of `t`. · [LeetCode](https://leetcode.com/problems/minimum-window-substring/)
 
@@ -884,7 +892,7 @@ def max_circular(nums):
 
 #### Problems
 
-##### ⬜ Maximum Subarray
+##### ⬜ ⭐ Maximum Subarray
 
 Largest sum of a contiguous subarray. · [LeetCode](https://leetcode.com/problems/maximum-subarray/)
 
@@ -955,7 +963,7 @@ def search_matrix(M, target):
 
 #### Problems
 
-##### ✅ Spiral Matrix
+##### ✅ ⭐ Spiral Matrix
 
 Return all elements in spiral order. · [LeetCode](https://leetcode.com/problems/spiral-matrix/)
 
@@ -1080,12 +1088,6 @@ Index of the first character that appears once. · [LeetCode](https://leetcode.c
 Can `ransomNote` be built from the letters of `magazine`? · [LeetCode](https://leetcode.com/problems/ransom-note/)
 
 **Solution:** _not solved yet_
-
-##### ⬜ Find the Difference
-
-`t` is `s` shuffled plus one extra letter: find it. · [LeetCode](https://leetcode.com/problems/find-the-difference/)
-
-**Solution:** _not solved yet_ · hint: count, or XOR all characters
 
 ### 4.2 Sliding window + hashmap
 
@@ -1229,7 +1231,7 @@ class Solution:
 
 **Idea:** Count letters of `s`, subtract letters of `t`; any count going negative means a mismatch. O(n) time, O(1) space (26 letters). One-liner: `Counter(s) == Counter(t)`.
 
-##### ✅ Group Anagrams
+##### ✅ ⭐ Group Anagrams
 
 Group words that are anagrams of each other. · [LeetCode](https://leetcode.com/problems/group-anagrams/)
 
@@ -1257,18 +1259,6 @@ class Solution:
 Can the letters of `s` be replaced one-to-one to get `t`? · [LeetCode](https://leetcode.com/problems/isomorphic-strings/)
 
 **Solution:** _not solved yet_ · hint: two maps, s→t and t→s
-
-##### ⬜ Word Pattern
-
-Does a string of words follow a letter pattern one-to-one? · [LeetCode](https://leetcode.com/problems/word-pattern/)
-
-**Solution:** _not solved yet_
-
-##### ⬜ Group Shifted Strings
-
-Group strings that are Caesar shifts of each other. · [LeetCode](https://leetcode.com/problems/group-shifted-strings/)
-
-**Solution:** _not solved yet_ · hint: key = tuple of gaps between consecutive letters, mod 26
 
 ### 4.5 Two-pointer string tricks
 
@@ -1422,7 +1412,7 @@ class Solution:
 
 **Idea:** Scan column by column against the first string; stop at the first string that ends or differs. O(total characters).
 
-##### ✅ Longest Palindromic Substring
+##### ✅ ⭐ Longest Palindromic Substring
 
 Return the longest palindromic substring. · [LeetCode](https://leetcode.com/problems/longest-palindromic-substring/)
 
@@ -1542,7 +1532,7 @@ def longest_consecutive(nums):             # only start counting at run heads
 
 **Lookups**
 
-##### ✅ Two Sum
+##### ✅ ⭐ Two Sum
 
 Indices of the two numbers that add up to `target`. · [LeetCode](https://leetcode.com/problems/two-sum/)
 
@@ -1575,7 +1565,7 @@ class Solution:
 
 **Idea:** Set of values seen so far. O(n) time and space. One-liner: `len(set(nums)) < len(nums)`.
 
-##### ✅ Longest Consecutive Sequence
+##### ✅ ⭐ Longest Consecutive Sequence
 
 Length of the longest run of consecutive integers, in O(n). · [LeetCode](https://leetcode.com/problems/longest-consecutive-sequence/)
 
@@ -1875,7 +1865,7 @@ class Solution:
 
 **Idea:** Counting sort: values are in `[-50000, 50000]`, so shift by `OFFSET` and count. O(n + k) time, O(k) space. Also write merge sort (§6.3) for this one: interviewers usually want a comparison sort.
 
-##### ⬜ Kth Largest Element in an Array
+##### ⬜ ⭐ Kth Largest Element in an Array
 
 k-th largest value, without fully sorting. · [LeetCode](https://leetcode.com/problems/kth-largest-element-in-an-array/)
 
@@ -2072,12 +2062,6 @@ Start and end index of `target`. · [LeetCode](https://leetcode.com/problems/fin
 
 **Solution:** _not solved yet_ · hint: lower_bound(target) and lower_bound(target + 1) - 1
 
-##### ⬜ Number of Occurrences
-
-How many times does `x` appear in a sorted array? · [LeetCode](https://leetcode.com/problems/number-of-occurrences-of-an-element-in-an-array/)
-
-**Solution:** _not solved yet_ · hint: upper bound − lower bound
-
 ##### ⬜ Time Based Key-Value Store
 
 `get(key, t)` returns the value set at the latest timestamp ≤ `t`. · [LeetCode](https://leetcode.com/problems/time-based-key-value-store/)
@@ -2140,7 +2124,7 @@ class Solution:
 
 **Idea:** Search the answer in `[0, x]`. When the loop ends, `l` is the first value whose square is too big, so `l - 1` is the answer. O(log x).
 
-##### ✅ Koko Eating Bananas
+##### ✅ ⭐ Koko Eating Bananas
 
 Minimum eating speed to finish all piles within `h` hours. · [LeetCode](https://leetcode.com/problems/koko-eating-bananas/)
 
@@ -2257,7 +2241,7 @@ Place `m` balls to maximise the minimum gap (aggressive cows). · [LeetCode](htt
 
 **Solution:** _not solved yet_ · hint: search the gap; greedy placement checks it
 
-##### ⬜ Median of Two Sorted Arrays
+##### ⬜ ⭐ Median of Two Sorted Arrays
 
 Median of two sorted arrays in O(log(min(m, n))). · [LeetCode](https://leetcode.com/problems/median-of-two-sorted-arrays/)
 
@@ -2334,7 +2318,7 @@ class Solution:
 
 **Idea:** If `nums[l] < nums[r]` the window is already sorted, so `nums[l]` is its min. Otherwise compare `mid` with `r`: `nums[mid] > nums[r]` means the drop (and the min) is to the right. O(log n).
 
-##### ⬜ Search in Rotated Sorted Array
+##### ⬜ ⭐ Search in Rotated Sorted Array
 
 Index of `target` in a rotated sorted array. · [LeetCode](https://leetcode.com/problems/search-in-rotated-sorted-array/)
 
@@ -2503,7 +2487,7 @@ def is_valid(s):
 
 #### Problems
 
-##### ✅ Valid Parentheses
+##### ✅ ⭐ Valid Parentheses
 
 Are the brackets balanced and correctly nested? · [LeetCode](https://leetcode.com/problems/valid-parentheses/)
 
@@ -2536,12 +2520,6 @@ Remove the fewest parentheses to make the string valid. · [LeetCode](https://le
 Length of the longest valid parentheses substring. · [LeetCode](https://leetcode.com/problems/longest-valid-parentheses/)
 
 **Solution:** _not solved yet_ · hint: stack of indices seeded with -1
-
-##### ⬜ Score of Parentheses
-
-`()` = 1, `AB` = A + B, `(A)` = 2A. · [LeetCode](https://leetcode.com/problems/score-of-parentheses/)
-
-**Solution:** _not solved yet_
 
 ### 8.3 Expression Evaluation
 
@@ -2670,7 +2648,7 @@ class MinStack:
 
 #### Problems
 
-##### ⬜ Min Stack
+##### ⬜ ⭐ Min Stack
 
 Stack with `getMin()` in O(1). · [LeetCode](https://leetcode.com/problems/min-stack/)
 
@@ -2783,7 +2761,7 @@ Next greater value in a circular array. · [LeetCode](https://leetcode.com/probl
 
 **Solution:** _not solved yet_ · hint: loop twice over the indices
 
-##### ⬜ Daily Temperatures
+##### ⬜ ⭐ Daily Temperatures
 
 Days to wait until a warmer temperature. · [LeetCode](https://leetcode.com/problems/daily-temperatures/)
 
@@ -2909,12 +2887,6 @@ Fixed-size FIFO queue on an array. · [LeetCode](https://leetcode.com/problems/d
 
 **Solution:** _not solved yet_
 
-##### ⬜ Design Circular Deque
-
-Fixed-size double-ended queue. · [LeetCode](https://leetcode.com/problems/design-circular-deque/)
-
-**Solution:** _not solved yet_
-
 ### 9.4 Queue from Two Stacks (and vice versa)
 
 **Queue using two stacks** — `in_stack` for pushes; `out_stack` for pops (when empty, pour `in_stack` into it, reversing order). Amortized O(1).
@@ -2951,12 +2923,6 @@ class MyQueue:
 ##### ⬜ Implement Queue using Stacks
 
 FIFO queue from two stacks, amortized O(1). · [LeetCode](https://leetcode.com/problems/implement-queue-using-stacks/)
-
-**Solution:** _not solved yet_
-
-##### ⬜ Implement Stack using Queues
-
-LIFO stack from queues. · [LeetCode](https://leetcode.com/problems/implement-stack-using-queues/)
 
 **Solution:** _not solved yet_
 
@@ -3007,7 +2973,7 @@ For the **minimum**, flip it: keep the deque **increasing** — pop from back wh
 
 #### Problems
 
-##### ✅ Sliding Window Maximum
+##### ✅ ⭐ Sliding Window Maximum
 
 Max of every window of size `k`. · [LeetCode](https://leetcode.com/problems/sliding-window-maximum/)
 
@@ -3301,7 +3267,7 @@ def copy_random(head):
 
 **Reverse**
 
-##### ✅ Reverse Linked List
+##### ✅ ⭐ Reverse Linked List
 
 Reverse a singly linked list. · [LeetCode](https://leetcode.com/problems/reverse-linked-list/)
 
@@ -3346,7 +3312,7 @@ Is the list a palindrome, in O(1) space? · [LeetCode](https://leetcode.com/prob
 
 **Fast / slow pointers**
 
-##### ✅ Linked List Cycle
+##### ✅ ⭐ Linked List Cycle
 
 Does the list have a cycle? · [LeetCode](https://leetcode.com/problems/linked-list-cycle/)
 
@@ -3401,7 +3367,7 @@ Delete the n-th node from the end, one pass. · [LeetCode](https://leetcode.com/
 
 **Merge**
 
-##### ✅ Merge Two Sorted Lists
+##### ✅ ⭐ Merge Two Sorted Lists
 
 Merge two sorted lists into one. · [LeetCode](https://leetcode.com/problems/merge-two-sorted-lists/)
 
@@ -3427,7 +3393,7 @@ class Solution:
 
 **Idea:** Dummy head, splice the smaller node each step, then attach whatever is left (`list1 or list2`). O(n + m) time, O(1) space.
 
-##### ✅ Merge k Sorted Lists
+##### ✅ ⭐ Merge k Sorted Lists
 
 Merge `k` sorted lists into one. · [LeetCode](https://leetcode.com/problems/merge-k-sorted-lists/)
 
@@ -3518,13 +3484,7 @@ Node where two lists merge. · [LeetCode](https://leetcode.com/problems/intersec
 
 **Solution:** _not solved yet_ · hint: switch heads when a pointer runs out
 
-##### ⬜ Remove Linked List Elements
-
-Delete every node with value `val`. · [LeetCode](https://leetcode.com/problems/remove-linked-list-elements/)
-
-**Solution:** _not solved yet_
-
-##### ⬜ Copy List with Random Pointer
+##### ⬜ ⭐ Copy List with Random Pointer
 
 Deep-copy a list with `random` pointers. · [LeetCode](https://leetcode.com/problems/copy-list-with-random-pointer/)
 
@@ -3584,17 +3544,11 @@ visit / back / forward. · [LeetCode](https://leetcode.com/problems/design-brows
 
 **Solution:** _not solved yet_
 
-##### ⬜ LRU Cache
+##### ⬜ ⭐ LRU Cache
 
 O(1) get/put cache that evicts the least recently used key. · [LeetCode](https://leetcode.com/problems/lru-cache/)
 
 **Solution:** _not solved yet_ · hint: hashmap + DLL with dummy head and tail; full design in the [LLD guide](../SystemDesign/lld-interview-guide.md#35-problem-lru-cache-and-lfu-cache-with-ttl)
-
-##### ⬜ Flatten a Multilevel Doubly Linked List
-
-Flatten child lists into the main list. · [LeetCode](https://leetcode.com/problems/flatten-a-multilevel-doubly-linked-list/)
-
-**Solution:** _not solved yet_
 
 ##### ⬜ Convert Binary Search Tree to Sorted Doubly Linked List
 
@@ -3607,8 +3561,6 @@ In-place BST → circular sorted DLL. · [LeetCode](https://leetcode.com/problem
 inc / dec / getMaxKey / getMinKey, all O(1). · [LeetCode](https://leetcode.com/problems/all-oone-data-structure/)
 
 **Solution:** _not solved yet_ · hint: DLL of frequency buckets
-
-- ↪ **Design Circular Deque**: see [§9.3](#93-circular-queue--ring-buffer)
 
 ---
 
@@ -3728,7 +3680,7 @@ For permutations, the "same level" check becomes: skip `nums[i]` if `nums[i] == 
 
 **Subsets and combinations**
 
-##### ✅ Subsets
+##### ✅ ⭐ Subsets
 
 All subsets of distinct numbers. · [LeetCode](https://leetcode.com/problems/subsets/)
 
@@ -3824,7 +3776,7 @@ class Solution:
 
 **Idea:** Start index stops reuse and reordering; stop at length `k`. Prune with `range(start, n - (k - len(path)) + 2)`.
 
-##### ✅ Combination Sum
+##### ✅ ⭐ Combination Sum
 
 Combinations that sum to `target`; each number reusable. · [LeetCode](https://leetcode.com/problems/combination-sum/)
 
@@ -3928,7 +3880,7 @@ All valid IPs you can form by inserting dots. · [LeetCode](https://leetcode.com
 
 **Permutations**
 
-##### ✅ Permutations
+##### ✅ ⭐ Permutations
 
 All orderings of distinct numbers. · [LeetCode](https://leetcode.com/problems/permutations/)
 
@@ -3961,7 +3913,7 @@ All unique orderings when there are duplicates. · [LeetCode](https://leetcode.c
 
 **Grids and boards**
 
-##### ✅ Word Search
+##### ✅ ⭐ Word Search
 
 Can `word` be traced through adjacent cells, using each cell once? · [LeetCode](https://leetcode.com/problems/word-search/)
 
@@ -4308,7 +4260,7 @@ class Solution:
 
 **Idea:** Same skeleton, visit after both children.
 
-##### ⬜ Binary Tree Level Order Traversal
+##### ⬜ ⭐ Binary Tree Level Order Traversal
 
 Values level by level. · [LeetCode](https://leetcode.com/problems/binary-tree-level-order-traversal/)
 
@@ -4342,7 +4294,7 @@ class Solution:
 
 **Idea:** `1 + max(left, right)`, with an empty tree = 0. O(n).
 
-##### ✅ Diameter of Binary Tree
+##### ✅ ⭐ Diameter of Binary Tree
 
 Longest path (in edges) between any two nodes. · [LeetCode](https://leetcode.com/problems/diameter-of-binary-tree/)
 
@@ -4377,7 +4329,7 @@ Do subtree heights differ by at most 1 everywhere? · [LeetCode](https://leetcod
 
 **Solution:** _not solved yet_ · hint: return -1 from the height DFS to signal 'unbalanced'
 
-##### ✅ Invert Binary Tree
+##### ✅ ⭐ Invert Binary Tree
 
 Mirror the tree. · [LeetCode](https://leetcode.com/problems/invert-binary-tree/)
 
@@ -4530,7 +4482,7 @@ Delete a key, keep it a BST. · [LeetCode](https://leetcode.com/problems/delete-
 
 **Solution:** _not solved yet_ · hint: two children: replace with the in-order successor
 
-##### ⬜ Validate Binary Search Tree
+##### ⬜ ⭐ Validate Binary Search Tree
 
 Is it a valid BST? · [LeetCode](https://leetcode.com/problems/validate-binary-search-tree/)
 
@@ -4547,12 +4499,6 @@ k-th smallest value. · [LeetCode](https://leetcode.com/problems/kth-smallest-el
 Height-balanced BST from a sorted array. · [LeetCode](https://leetcode.com/problems/convert-sorted-array-to-binary-search-tree/)
 
 **Solution:** _not solved yet_ · hint: middle element is the root
-
-##### ⬜ Inorder Successor in BST
-
-Next node in in-order. · [LeetCode](https://leetcode.com/problems/inorder-successor-in-bst/)
-
-**Solution:** _not solved yet_
 
 ##### ⬜ Recover Binary Search Tree
 
@@ -4654,15 +4600,9 @@ LCA of two nodes in a BST. · [LeetCode](https://leetcode.com/problems/lowest-co
 
 **Solution:** _not solved yet_ · hint: walk down until p and q split sides
 
-##### ⬜ Lowest Common Ancestor of a Binary Tree
+##### ⬜ ⭐ Lowest Common Ancestor of a Binary Tree
 
 LCA in a plain binary tree. · [LeetCode](https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/)
-
-**Solution:** _not solved yet_
-
-##### ⬜ Lowest Common Ancestor of a Binary Tree II
-
-LCA when p or q may not exist. · [LeetCode](https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree-ii/)
 
 **Solution:** _not solved yet_
 
@@ -4686,13 +4626,7 @@ Same, with postorder. · [LeetCode](https://leetcode.com/problems/construct-bina
 
 **Solution:** _not solved yet_
 
-##### ⬜ Construct Binary Tree from Preorder and Postorder Traversal
-
-Any tree matching both traversals. · [LeetCode](https://leetcode.com/problems/construct-binary-tree-from-preorder-and-postorder-traversal/)
-
-**Solution:** _not solved yet_
-
-##### ⬜ Serialize and Deserialize Binary Tree
+##### ⬜ ⭐ Serialize and Deserialize Binary Tree
 
 Turn a tree into a string and back. · [LeetCode](https://leetcode.com/problems/serialize-and-deserialize-binary-tree/)
 
@@ -4712,7 +4646,7 @@ Max sum of nodes with no parent–child pair both taken. · [LeetCode](https://l
 
 **Solution:** _not solved yet_ · hint: return (rob_this, skip_this) from each node
 
-##### ⬜ Binary Tree Maximum Path Sum
+##### ⬜ ⭐ Binary Tree Maximum Path Sum
 
 Max sum of any path. · [LeetCode](https://leetcode.com/problems/binary-tree-maximum-path-sum/)
 
@@ -4826,7 +4760,7 @@ t.search("app")        # True   (still present)
 
 ### 13.5 Common problems
 
-##### ⬜ Implement Trie (Prefix Tree)
+##### ⬜ ⭐ Implement Trie (Prefix Tree)
 
 insert / search / startsWith. · [LeetCode](https://leetcode.com/problems/implement-trie-prefix-tree/)
 
@@ -4838,23 +4772,11 @@ Word dictionary where `.` matches any letter. · [LeetCode](https://leetcode.com
 
 **Solution:** _not solved yet_ · hint: DFS over all children at a `.`
 
-##### ⬜ Word Search II
+##### ⬜ ⭐ Word Search II
 
 All dictionary words that can be traced on the board. · [LeetCode](https://leetcode.com/problems/word-search-ii/)
 
 **Solution:** _not solved yet_ · hint: trie of words + DFS on the board; prune finished branches
-
-##### ⬜ Replace Words
-
-Replace each word by its shortest root from a dictionary. · [LeetCode](https://leetcode.com/problems/replace-words/)
-
-**Solution:** _not solved yet_
-
-##### ⬜ Longest Word in Dictionary
-
-Longest word built one letter at a time from other words. · [LeetCode](https://leetcode.com/problems/longest-word-in-dictionary/)
-
-**Solution:** _not solved yet_
 
 ##### ⬜ Maximum XOR of Two Numbers in an Array
 
@@ -5174,7 +5096,7 @@ class Solution:
 
 **Idea:** Max-heap by negating weights. Pop two, push back the difference if it's non-zero. O(n log n). Appending 0 handles the empty case (`stones[0]` is then the leftover or 0).
 
-##### ✅ Top K Frequent Elements
+##### ✅ ⭐ Top K Frequent Elements
 
 The `k` most frequent values. · [LeetCode](https://leetcode.com/problems/top-k-frequent-elements/)
 
@@ -5222,7 +5144,7 @@ class Solution:
 
 **Note:** approach 1 is rebuilt from the commented-out heap version in your submission. As written there it pushed even when it hadn't popped, so the heap could grow past `k`; the `len(heap) < k` guard fixes that.
 
-##### ✅ K Closest Points to Origin
+##### ✅ ⭐ K Closest Points to Origin
 
 The `k` points nearest to `(0, 0)`. · [LeetCode](https://leetcode.com/problems/k-closest-points-to-origin/)
 
@@ -5356,7 +5278,7 @@ Every `addNum` funnels the value through `lo → hi`, then rebalances so `lo` ne
 
 #### Problems
 
-##### ✅ Find Median from Data Stream
+##### ✅ ⭐ Find Median from Data Stream
 
 addNum / findMedian on a stream. · [LeetCode](https://leetcode.com/problems/find-median-from-data-stream/)
 
@@ -5509,7 +5431,7 @@ def bfs(graph):
 ```    
 #### Problems
 
-##### ✅ Rotting Oranges
+##### ✅ ⭐ Rotting Oranges
 
 Minutes until every orange is rotten, or -1. · [LeetCode](https://leetcode.com/problems/rotting-oranges/)
 
@@ -5546,7 +5468,7 @@ class Solution:
 
 **Idea:** Multi-source BFS: start with every rotten orange in the queue, one BFS level per minute, count down the fresh oranges. Marking a cell `2` when it's queued doubles as the visited set. O(m·n).
 
-##### ✅ Word Ladder
+##### ✅ ⭐ Word Ladder
 
 Fewest words in a transformation that changes one letter at a time. · [LeetCode](https://leetcode.com/problems/word-ladder/)
 
@@ -5664,7 +5586,7 @@ def dfs(graph):
 
 **Grids (flood fill)**
 
-##### ✅ Number of Islands
+##### ✅ ⭐ Number of Islands
 
 Count groups of connected `1`s. · [LeetCode](https://leetcode.com/problems/number-of-islands/)
 
@@ -5799,7 +5721,7 @@ Recolour the connected region containing `(sr, sc)`. · [LeetCode](https://leetc
 
 **Adjacency lists**
 
-##### ✅ Clone Graph
+##### ✅ ⭐ Clone Graph
 
 Deep-copy a connected undirected graph. · [LeetCode](https://leetcode.com/problems/clone-graph/)
 
@@ -6072,18 +5994,6 @@ Nodes that can't reach a cycle. · [LeetCode](https://leetcode.com/problems/find
 Roots that give the shortest tree. · [LeetCode](https://leetcode.com/problems/minimum-height-trees/)
 
 **Solution:** _not solved yet_ · hint: peel leaves layer by layer
-
-##### ⬜ Parallel Courses
-
-Fewest semesters to take all courses. · [LeetCode](https://leetcode.com/problems/parallel-courses/)
-
-**Solution:** _not solved yet_ · hint: count Kahn levels
-
-##### ⬜ Find All Possible Recipes from Given Supplies
-
-Recipes you can make given supplies and other recipes. · [LeetCode](https://leetcode.com/problems/find-all-possible-recipes-from-given-supplies/)
-
-**Solution:** _not solved yet_
 
 ##### ⬜ Sort Items by Groups Respecting Dependencies
 
@@ -6470,24 +6380,6 @@ Fewest arrow changes to reach the corner. · [LeetCode](https://leetcode.com/pro
 
 **Solution:** _not solved yet_ · hint: 0-1 BFS (§23.1)
 
-##### ⬜ Minimum Cost to Convert String I
-
-Cheapest letter-by-letter conversion. · [LeetCode](https://leetcode.com/problems/minimum-cost-to-convert-string-i/)
-
-**Solution:** _not solved yet_ · hint: Floyd–Warshall on 26 letters
-
-##### ⬜ Find Minimum Time to Reach Last Room I
-
-Earliest arrival when each room opens at a given time. · [LeetCode](https://leetcode.com/problems/find-minimum-time-to-reach-last-room-i/)
-
-**Solution:** _not solved yet_
-
-##### ⬜ Minimum Cost Path with Edge Reversals
-
-Shortest path where you may reverse an edge for a cost. · [LeetCode](https://leetcode.com/problems/minimum-cost-path-with-edge-reversals/)
-
-**Solution:** _not solved yet_
-
 ##### ⬜ Minimum Weighted Subgraph With the Required Paths
 
 Cheapest subgraph where two sources both reach `dest`. · [LeetCode](https://leetcode.com/problems/minimum-weighted-subgraph-with-the-required-paths/)
@@ -6571,7 +6463,7 @@ Directed cycle detection is the **same algorithm** as [Topological Sorting](#153
 
 #### Problems
 
-##### ✅ Course Schedule
+##### ✅ ⭐ Course Schedule
 
 Can you finish every course? (Is the prerequisite graph acyclic?) · [LeetCode](https://leetcode.com/problems/course-schedule/)
 
@@ -6971,7 +6863,7 @@ class Solution:
 
 **Idea:** Sort by start; any meeting that starts before the previous one ends is a clash. O(n log n).
 
-##### ✅ Merge Intervals
+##### ✅ ⭐ Merge Intervals
 
 Merge all overlapping intervals. · [LeetCode](https://leetcode.com/problems/merge-intervals/)
 
@@ -7138,7 +7030,7 @@ def get_skyline(buildings):
 
 **1D concurrency and max overlap (point events)**
 
-##### ✅ Meeting Rooms II
+##### ✅ ⭐ Meeting Rooms II
 
 Minimum rooms needed for all meetings. · [LeetCode](https://leetcode.com/problems/meeting-rooms-ii/)
 
@@ -7187,12 +7079,6 @@ Can the car carry every trip without exceeding capacity? · [LeetCode](https://l
 
 **Solution:** _not solved yet_ · hint: difference array on locations
 
-##### ⬜ Maximum Population Year
-
-Year with the most people alive. · [LeetCode](https://leetcode.com/problems/maximum-population-year/)
-
-**Solution:** _not solved yet_
-
 ##### ⬜ Corporate Flight Bookings
 
 Seats booked per flight after range bookings. · [LeetCode](https://leetcode.com/problems/corporate-flight-bookings/)
@@ -7216,12 +7102,6 @@ Allow double bookings but no triple booking. · [LeetCode](https://leetcode.com/
 ##### ⬜ Employee Free Time
 
 Common free intervals across all schedules. · [LeetCode](https://leetcode.com/problems/employee-free-time/)
-
-**Solution:** _not solved yet_
-
-##### ⬜ Describe the Painting
-
-Segments with the sum of colours painted over them. · [LeetCode](https://leetcode.com/problems/describe-the-painting/)
 
 **Solution:** _not solved yet_
 
@@ -7277,7 +7157,7 @@ def jump(nums):
 
 #### Problems
 
-##### ⬜ Jump Game
+##### ⬜ ⭐ Jump Game
 
 Can you reach the last index? · [LeetCode](https://leetcode.com/problems/jump-game/)
 
@@ -7294,12 +7174,6 @@ Fewest jumps to reach the end. · [LeetCode](https://leetcode.com/problems/jump-
 Start station to drive the full circle, or -1. · [LeetCode](https://leetcode.com/problems/gas-station/)
 
 **Solution:** _not solved yet_ · hint: if the tank goes negative, restart after this station
-
-##### ⬜ Video Stitching
-
-Fewest clips that cover `[0, time]`. · [LeetCode](https://leetcode.com/problems/video-stitching/)
-
-**Solution:** _not solved yet_
 
 **More greedy (NeetCode 150)**
 
@@ -7428,7 +7302,7 @@ Rearrange so no two adjacent characters are equal. · [LeetCode](https://leetcod
 
 **Solution:** _not solved yet_
 
-##### ⬜ Task Scheduler
+##### ⬜ ⭐ Task Scheduler
 
 Least time to run tasks with a cooldown `n`. · [LeetCode](https://leetcode.com/problems/task-scheduler/)
 
@@ -7577,7 +7451,7 @@ Standard **Pick vs Not Pick** DP. State `f(i)`, choices = take/skip, recurrence 
 
 **Warm-up**
 
-##### ✅ Climbing Stairs
+##### ✅ ⭐ Climbing Stairs
 
 Ways to climb `n` steps taking 1 or 2 at a time. · [LeetCode](https://leetcode.com/problems/climbing-stairs/)
 
@@ -7650,7 +7524,7 @@ class Solution:
 
 **Pick vs skip**
 
-##### ✅ House Robber
+##### ✅ ⭐ House Robber
 
 Max loot without robbing two adjacent houses. · [LeetCode](https://leetcode.com/problems/house-robber/)
 
@@ -7730,7 +7604,7 @@ Same, with `*` meaning any digit 1–9. · [LeetCode](https://leetcode.com/probl
 
 **Solution:** _not solved yet_
 
-##### ⬜ Word Break
+##### ⬜ ⭐ Word Break
 
 Can `s` be split into dictionary words? · [LeetCode](https://leetcode.com/problems/word-break/)
 
@@ -7739,12 +7613,6 @@ Can `s` be split into dictionary words? · [LeetCode](https://leetcode.com/probl
 ##### ⬜ Minimum Cost For Tickets
 
 Cheapest 1/7/30-day passes for the travel days. · [LeetCode](https://leetcode.com/problems/minimum-cost-for-tickets/)
-
-**Solution:** _not solved yet_
-
-##### ⬜ Count Ways To Build Good Strings
-
-Strings of length in `[low, high]` built from `zero`/`one` blocks. · [LeetCode](https://leetcode.com/problems/count-ways-to-build-good-strings/)
 
 **Solution:** _not solved yet_
 
@@ -7767,12 +7635,6 @@ Same with `k` colours in O(n·k). · [LeetCode](https://leetcode.com/problems/pa
 Paint the unpainted houses to get exactly `target` neighbourhoods, cheapest. · [LeetCode](https://leetcode.com/problems/paint-house-iii/)
 
 **Solution:** _not solved yet_ · hint: state (house, neighbourhoods so far, last colour)
-
-##### ⬜ Paint Fence
-
-Ways to paint so no three posts in a row match. · [LeetCode](https://leetcode.com/problems/paint-fence/)
-
-**Solution:** _not solved yet_
 
 ##### ⬜ Knight Dialer
 
@@ -7904,7 +7766,7 @@ State `f(i, prev)`, choices = take/skip with order constraint `nums[i] > nums[pr
 
 #### Problems
 
-##### ⬜ Longest Increasing Subsequence
+##### ⬜ ⭐ Longest Increasing Subsequence
 
 Length of the longest strictly increasing subsequence. · [LeetCode](https://leetcode.com/problems/longest-increasing-subsequence/)
 
@@ -7933,12 +7795,6 @@ Longest chain where `b < c` for `(a,b) → (c,d)`. · [LeetCode](https://leetcod
 Longest chain where each word adds one letter. · [LeetCode](https://leetcode.com/problems/longest-string-chain/)
 
 **Solution:** _not solved yet_ · hint: sort by length; dp[word] = 1 + dp[word minus one letter]
-
-##### ⬜ Longest Arithmetic Subsequence of Given Difference
-
-Longest subsequence with a fixed step. · [LeetCode](https://leetcode.com/problems/longest-arithmetic-subsequence-of-given-difference/)
-
-**Solution:** _not solved yet_ · hint: `dp[x] = dp[x - d] + 1`
 
 ##### ⬜ Arithmetic Slices II - Subsequence
 
@@ -8149,7 +8005,7 @@ Max profit buying stocks with a fixed budget. · [LeetCode](https://leetcode.com
 
 **Unbounded knapsack (items reusable)**
 
-##### ✅ Coin Change
+##### ✅ ⭐ Coin Change
 
 Fewest coins to make `amount`, or -1. · [LeetCode](https://leetcode.com/problems/coin-change/)
 
@@ -8341,7 +8197,7 @@ State `f(i, j)` on two index pointers, branch on `s1[i] == s2[j]`. Most string D
 
 #### Problems
 
-##### ✅ Longest Common Subsequence
+##### ✅ ⭐ Longest Common Subsequence
 
 Length of the longest common subsequence of two strings. · [LeetCode](https://leetcode.com/problems/longest-common-subsequence/)
 
@@ -8389,7 +8245,7 @@ class Solution:
 
 **Idea:** Characters match → `1 + f(i+1, j+1)`; otherwise drop one character from either string and take the max. O(n·m) time and space; keeping two rows drops it to O(m).
 
-##### ✅ Edit Distance
+##### ✅ ⭐ Edit Distance
 
 Fewest inserts, deletes and replaces to turn `word1` into `word2`. · [LeetCode](https://leetcode.com/problems/edit-distance/)
 
@@ -8447,12 +8303,6 @@ class Solution:
 Fewest deletions to make them equal. · [LeetCode](https://leetcode.com/problems/delete-operation-for-two-strings/)
 
 **Solution:** _not solved yet_ · hint: `n + m - 2 * LCS`
-
-##### ⬜ Minimum ASCII Delete Sum for Two Strings
-
-Same, minimising the ASCII sum of deleted characters. · [LeetCode](https://leetcode.com/problems/minimum-ascii-delete-sum-for-two-strings/)
-
-**Solution:** _not solved yet_
 
 ##### ⬜ Shortest Common Supersequence
 
@@ -9513,18 +9363,6 @@ Fewest sessions of length `sessionTime`. · [LeetCode](https://leetcode.com/prob
 **Solution:** _not solved yet_
 
 **Probability**
-
-##### ⬜ Soup Servings
-
-Probability soup A empties first (plus half of a tie). · [LeetCode](https://leetcode.com/problems/soup-servings/)
-
-**Solution:** _not solved yet_
-
-##### ⬜ Toss Strange Coins
-
-Probability exactly `target` coins land heads. · [LeetCode](https://leetcode.com/problems/toss-strange-coins/)
-
-**Solution:** _not solved yet_
 
 ##### ⬜ Probability of a Two Boxes Having The Same Number of Distinct Balls
 
@@ -10996,12 +10834,6 @@ Numbers ≤ n built from the given digits. · [LeetCode](https://leetcode.com/pr
 Total count of digit 1 in `0..n`. · [LeetCode](https://leetcode.com/problems/number-of-digit-one/)
 
 **Solution:** _not solved yet_ · hint: digit DP
-
-##### ⬜ Count Numbers with Unique Digits
-
-Numbers below `10^n` with distinct digits. · [LeetCode](https://leetcode.com/problems/count-numbers-with-unique-digits/)
-
-**Solution:** _not solved yet_
 
 ##### ⬜ Closest Subsequence Sum
 
