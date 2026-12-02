@@ -7493,11 +7493,25 @@ class Solution:
 
 **Idea:** Same as Fibonacci with three terms. O(n).
 
-##### ⬜ Fibonacci Number
+##### ✅ Fibonacci Number
 
 n-th Fibonacci number. · [LeetCode](https://leetcode.com/problems/fibonacci-number/)
 
-**Solution:** _not solved yet_
+```python
+class Solution:
+    def fib(self, n: int) -> int:
+        if n < 1:
+            return 0
+        dp = [0]*(n+1)
+        dp[0], dp[1] = 0, 1
+
+        for i in range(2, n+1):
+            dp[i] = dp[i-1] + dp[i-2]
+
+        return dp[n]
+```
+
+**Idea:** `dp[i] = dp[i-1] + dp[i-2]`, filled bottom-up. O(n) time, O(n) space. Only the last two values are ever read, so two variables (`a, b = b, a + b`) give O(1) space.
 
 ##### ✅ Min Cost Climbing Stairs
 
@@ -7578,11 +7592,52 @@ class Solution:
 
 **Idea:** The first and last houses can't both be robbed, so run House Robber on `nums[:-1]` and on `nums[1:]` and take the max. O(n).
 
-##### ⬜ Solving Questions With Brainpower
+##### ✅ Solving Questions With Brainpower
 
 Max points when solving question `i` skips the next `brainpower[i]`. · [LeetCode](https://leetcode.com/problems/solving-questions-with-brainpower/)
 
-**Solution:** _not solved yet_ · hint: `dp[i] = max(dp[i+1], pts + dp[i+skip+1])`
+*Approach 1: memoised recursion*
+
+```python
+class Solution:
+    def mostPoints(self, questions: list[list[int]]) -> int:
+        def helper(i):
+            if i >= n:
+                return 0
+
+            if i in memo:
+                return memo[i]
+
+            skip = helper(i+1)
+            take = questions[i][0] + helper(i + questions[i][1] + 1)
+
+            memo[i] = max(skip, take)
+            return memo[i]
+
+        memo = {}
+        n = len(questions)
+        return helper(0)
+```
+
+*Approach 2: tabulation, right to left*
+
+```python
+class Solution:
+    def mostPoints(self, questions: list[list[int]]) -> int:
+        n = len(questions)
+        dp = [0]*(n+1)
+
+        for i in range(n-1, -1, -1):
+            skip = dp[i+1]
+            nextq = i + questions[i][1] + 1
+            take = questions[i][0] + (dp[nextq] if nextq < n else 0)
+
+            dp[i] = max(skip, take)
+
+        return dp[0]
+```
+
+**Idea:** House Robber with a variable jump: at question `i`, either skip it (`dp[i+1]`) or take its points and jump past the next `brainpower` questions (`dp[i + skip + 1]`). The choice depends on what comes *after*, so fill from the right. O(n) time and space. The recursive version can hit Python's recursion limit on large inputs (n up to 10⁵), so the table is the safer one to submit.
 
 ##### ⬜ Delete and Earn
 
