@@ -1,8 +1,7 @@
 # DevOps + Networking
 
 
-
-## 1. Cloud: what you're actually renting
+## Cloud: what you're actually renting
 
 | Model | You manage | Provider manages | Example |
 |---|---|---|---|
@@ -37,7 +36,7 @@ NAT: rewrites addresses/ports; it doesn't encrypt traffic
 
 `10.20.1.0/24` = 256 IPv4 addresses; usable count depends on the platform.
 
-## 2. Domain + DNS
+## Domain + DNS
 
 ```text
 api.example.com
@@ -87,7 +86,7 @@ curl --resolve api.example.com:443:203.0.113.10 https://api.example.com/health
 
 `--resolve` bypasses DNS for this request. Certificate validation still applies.
 
-## 3. SSH: remote shell + tunnels
+## SSH: remote shell + tunnels
 
 ```text
 Client checks server host key → server checks client authentication → encrypted session
@@ -138,7 +137,7 @@ SSH encrypts laptop → server; database TLS protects server → DB.
 
 Verify a new server's host-key fingerprint through a trusted channel before accepting it.
 
-## 4. Linux: process → port → logs
+## Linux: process → port → logs
 
 A running process doesn't guarantee a reachable port.
 
@@ -168,7 +167,7 @@ journalctl -u nginx --since "10 minutes ago" --no-pager
 Container localhost = that container, not your laptop or another container
 ```
 
-## 5. Reverse proxy: public entry point
+## Reverse proxy: public entry point
 
 ```text
 Forward proxy: client → proxy → Internet
@@ -178,7 +177,7 @@ Reverse proxy responsibilities:
 routing + TLS termination + optional balancing/caching/rate limits
 ```
 
-![Reverse proxy architecture](../static/images/reverse-proxy.png)
+![Reverse proxy architecture](../images/reverse-proxy.png)
 
 ### Nginx configuration
 
@@ -232,7 +231,7 @@ sudo systemctl reload nginx
 
 [Nginx proxy directives](https://nginx.org/en/docs/http/ngx_http_proxy_module.html).
 
-## 6. HTTPS / TLS termination
+## HTTPS / TLS termination
 
 ```text
 Browser ══ HTTPS ══> proxy ── HTTP or HTTPS ──> app
@@ -272,7 +271,7 @@ The local Compose lab below uses HTTP; it doesn't provision certificates.
 
 [TLS 1.3 handshake specification](https://www.rfc-editor.org/rfc/rfc8446.html#section-2).
 
-## 7. Docker: image → container
+## Docker: image → container
 
 ```text
 docker CLI → Docker daemon → images / containers / networks / volumes
@@ -287,7 +286,7 @@ Dockerfile change → rebuild image → recreate container
 Restart alone doesn't deploy a newly built image
 ```
 
-![Docker components](../static/images/docker-components.png)
+![Docker components](../images/docker-components.png)
 
 ### Minimal Python app
 
@@ -363,7 +362,7 @@ Don't bake credentials into an image. For reproducible releases, pin dependencie
 
 ### Port publishing
 
-![Docker port mapping](../static/images/docker-port-mapping.png)
+![Docker port mapping](../images/docker-port-mapping.png)
 
 ```text
 -p 127.0.0.1:8080:80 = host loopback:8080 → container:80
@@ -425,7 +424,7 @@ docker network inspect devops-net
 Same-network containers can use `devops-api:8000` without publishing port 8000.
 [Docker bridge networking](https://docs.docker.com/engine/network/drivers/bridge/).
 
-## 8. One local deployment: Nginx → Python
+## One local deployment: Nginx → Python
 
 Put `app.py`, `Dockerfile`, `nginx.conf`, and `compose.yaml` in one lab directory.
 Save this as `compose.yaml`:
@@ -515,7 +514,7 @@ docker compose down
 
 `nginx:stable-alpine` and `python:3.12-slim` are convenient lab tags. Pin digests for releases.
 
-## 9. Debug in request order
+## Debug in request order
 
 ```text
 DNS → route → TCP port → TLS → proxy → application → database
@@ -553,7 +552,7 @@ Capture only relevant packets on a Linux server; packet capture may contain sens
 sudo tcpdump -ni any -c 20 'tcp port 443'
 ```
 
-## 10. Deployment rules worth remembering
+## Deployment rules worth remembering
 
 ```text
 Build once → test image → push version/digest → deploy same image
@@ -567,6 +566,3 @@ Secrets:   inject at runtime; don't commit or print them
 Timeouts:  coordinate client/proxy/app/DB budgets; leave time to return an error
 Retries:   bounded + backoff + jitter; writes need idempotency
 ```
-
-
-
