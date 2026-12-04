@@ -1,44 +1,218 @@
-# Python Interview Reference
+# Python and DSA basics
 
-Built-in containers, standard-library tools, and language internals you're expected to know cold in interviews. Each container section: what it maps to, the operations that matter, complexity, and the gotchas that bite. The last section covers language-level questions (GIL, generators, decorators, ...) asked outside of DSA problems.
+How to approach DSA problems, complexity analysis and the pattern cheat sheet, plus the Python containers, standard-library tools and language internals you're expected to know cold. Each container section: what it maps to, the operations that matter, complexity, and the gotchas that bite. The last section covers language-level questions (GIL, generators, decorators, ...) asked outside of DSA problems.
 
-Related: [DSA guide](dsa-interview-guide.md) (patterns, algorithms, advanced topics) · [LLD guide](../SystemDesign/lld-interview-guide.md) (OOP, concurrency, the GIL in depth)
+**Code conventions:** Python 3.11+, standard library only. Problem solutions are LeetCode-style `class Solution` methods that assume LeetCode's preloaded names (`List`, `Optional`, `defaultdict`, `deque`, `heapq`, `math`, `ListNode`, `TreeNode`). Code in the core chapters is written as focused snippets and templates to adapt; code in the advanced chapters is complete, runnable as-is, and ends with assertions.
+
 
 ## Contents
 
-- [1. List](#1-list)
-- [2. Slicing](#2-slicing)
-- [3. Tuple](#3-tuple)
-- [4. String](#4-string)
-- [5. Dictionary](#5-dictionary)
-  - [5.1 defaultdict — auto-initializes missing keys](#51-defaultdict--auto-initializes-missing-keys)
-  - [5.2 Why get/set is O(1)](#52-why-getset-is-o1)
-- [6. Set](#6-set)
-- [7. Deque](#7-deque)
-- [8. Stack & Queue](#8-stack--queue)
-- [9. Counter](#9-counter)
-- [10. Heap (priority queue)](#10-heap-priority-queue)
-- [11. Iterables toolkit](#11-iterables-toolkit)
-  - [11.1 map / filter — transform & keep](#111-map--filter--transform--keep)
-  - [11.2 all / any — short-circuit boolean over an iterable](#112-all--any--short-circuit-boolean-over-an-iterable)
-- [12. Comprehensions](#12-comprehensions)
-- [13. Lambda](#13-lambda)
-  - [13.1 The main use: `key=`](#131-the-main-use-key)
-  - [13.2 Also seen with map / filter](#132-also-seen-with-map--filter)
-- [14. Memoization — `functools.cache` / `lru_cache`](#14-memoization--functoolscache--lru_cache)
-- [15. Python Interview — Language Internals & Gotchas](#15-python-interview--language-internals--gotchas)
-  - [15.1 `is` vs `==`](#151-is-vs-)
-  - [15.2 Iterators vs iterables](#152-iterators-vs-iterables)
-  - [15.3 Generators — `yield`](#153-generators--yield)
-  - [15.4 `*args` / `**kwargs`](#154-args--kwargs)
-  - [15.5 Decorators](#155-decorators)
-  - [15.6 The GIL (Global Interpreter Lock)](#156-the-gil-global-interpreter-lock)
-- [16. Gotchas worth memorizing](#16-gotchas-worth-memorizing)
-  - [16.1 Pass by value or reference?](#161-pass-by-value-or-reference)
+- [How to use this book](#how-to-use-these-notes)
+  - [How the notes are organised](#how-the-notes-are-organised)
+  - [How to approach a problem in the interview](#how-to-approach-a-problem-in-the-interview)
+  - [What gets asked, roughly how often](#what-gets-asked-roughly-how-often)
+- [Complexity analysis](#complexity-analysis)
+  - [Big-O in one page](#big-o-in-one-page)
+  - [Reading the constraints](#reading-the-constraints)
+  - [Amortized analysis](#amortized-analysis)
+  - [Recursion: recurrences and the master theorem](#recursion-recurrences-and-the-master-theorem)
+  - [Space complexity and Python costs](#space-complexity-and-python-costs)
+- [Pattern recognition cheat sheet](#pattern-recognition-cheat-sheet)
+- [List](#list)
+- [Slicing](#slicing)
+- [Tuple](#tuple)
+- [String](#string)
+- [Dictionary](#dictionary)
+  - [defaultdict — auto-initializes missing keys](#defaultdict--auto-initializes-missing-keys)
+  - [Why get/set is O(1)](#why-getset-is-o1)
+- [Set](#set)
+- [Deque](#deque)
+- [Stack & Queue](#stack--queue)
+- [Counter](#counter)
+- [Heap (priority queue)](#heap-priority-queue)
+- [Iterables toolkit](#iterables-toolkit)
+  - [map / filter — transform & keep](#map--filter--transform--keep)
+  - [all / any — short-circuit boolean over an iterable](#all--any--short-circuit-boolean-over-an-iterable)
+- [Comprehensions](#comprehensions)
+- [Lambda](#lambda)
+  - [The main use: `key=`](#the-main-use-key)
+  - [Also seen with map / filter](#also-seen-with-map--filter)
+- [Memoization — `functools.cache` / `lru_cache`](#memoization--functoolscache--lru_cache)
+- [Python Interview — Language Internals & Gotchas](#python-interview--language-internals--gotchas)
+  - [`is` vs `==`](#is-vs-)
+  - [Iterators vs iterables](#iterators-vs-iterables)
+  - [Generators — `yield`](#generators--yield)
+  - [`*args` / `**kwargs`](#args--kwargs)
+  - [Decorators](#decorators)
+  - [The GIL (Global Interpreter Lock)](#the-gil-global-interpreter-lock)
+- [Gotchas worth memorizing](#gotchas-worth-memorizing)
+  - [Pass by value or reference?](#pass-by-value-or-reference)
 
 ---
 
-## 1. List
+## How to use these notes
+
+
+### How the notes are organised
+
+- **This file**: how to approach a problem, complexity analysis, the pattern cheat sheet, and the Python you need.
+- [linear.md](linear.md): arrays, strings, hashing, sorting, stacks, queues.
+- [linkedlist-trees-tries.md](linkedlist-trees-tries.md): linked lists, trees and BSTs, tries, heaps.
+- [binary-search-recursion-backtracking.md](binary-search-recursion-backtracking.md): binary search, recursion, backtracking.
+- [graphs.md](graphs.md): BFS/DFS, topological sort, union-find, shortest paths, MST, SCC.
+- [dp.md](dp.md): greedy and dynamic programming.
+- [advanced.md](advanced.md): Bloom filters, geohash, Merkle trees, bit tricks, number theory, string matching, range queries, advanced graphs and DP, ordered sets, randomized algorithms.
+- [dsa-tracker.xlsx](dsa-tracker.xlsx): every list problem with its topic, pattern, difficulty and file. Mark Todo/Done as you solve them.
+
+Each pattern section follows the same arc: the idea → a template → variants → problems. Problem lists only cover **Blind 75 + LeetCode 75**: each pattern shows at least one worked question, and the rest sit in a **To solve:** checklist. Every problem has a one-line statement and a LeetCode link. ✅ means it has a worked solution (my own accepted NeetCode submission, lightly cleaned, plus the idea and complexity); ⬜ means not solved yet, with a hint where one helps. ⭐ marks the ~60 most-asked problems: do those first. Each problem lives under the one pattern it teaches best; other sections link to it. Solve the problems; reading templates alone doesn't stick.
+
+### How to approach a problem in the interview
+
+1. **Clarify.** Input size and ranges, duplicates, negatives, empty input, sorted or not, what to return when there's no answer. The constraints often name the intended complexity (see [Reading the constraints](#reading-the-constraints)).
+2. **Work an example by hand**, including an edge case. Many patterns become visible here.
+3. **Say the brute force** and its complexity in one sentence. It shows you understand the problem and gives you a fallback.
+4. **Find the bottleneck** — the repeated work in the brute force — and match it to a pattern: repeated range sums → prefix sums; "have I seen this?" → hash set; nested loop over a sorted array → two pointers; overlapping subproblems → DP.
+5. **Code it cleanly**, narrating as you go. Name things well; small helper functions beat one long block.
+6. **Test** with your example, then the edge cases (empty, one element, all equal, maximum size).
+7. **State time and space complexity**, including recursion stack and output size.
+
+### What gets asked, roughly how often
+
+| Frequency | Topics |
+|---|---|
+| Almost every loop | Arrays and strings (two pointers, sliding window, prefix sums), hashing, trees (DFS/BFS), graphs (BFS/DFS, topological sort), binary search, heaps |
+| Very common | Dynamic programming (1D, 2D, knapsack, strings), backtracking, linked lists, stacks (monotonic), intervals and greedy, union-find |
+| Common at harder companies / OAs | Tries, Dijkstra, segment/Fenwick trees, bit manipulation, KMP and rolling hash, bitmask and digit DP |
+| Rare | Max flow, suffix arrays, Manacher, heavy geometry |
+
+
+## Complexity analysis
+
+
+### Big-O in one page
+
+Big-O describes how the running time (or memory) **grows** as the input grows, ignoring constant factors and smaller terms. `3n² + 10n + 7` is O(n²): for large n, the n² term dominates.
+
+| Complexity | Name | Typical source | n = 10⁶ is… |
+|---|---|---|---|
+| O(1) | Constant | Hash lookup, array index | Instant |
+| O(log n) | Logarithmic | Binary search, balanced tree, heap push/pop | ~20 steps |
+| O(n) | Linear | One pass, two pointers, sliding window | Fast |
+| O(n log n) | Linearithmic | Sorting, n heap operations | Fast |
+| O(n²) | Quadratic | Nested loops over the input | Too slow (10¹² steps) |
+| O(2ⁿ) | Exponential | All subsets | Only for n ≲ 20–25 |
+| O(n!) | Factorial | All permutations | Only for n ≲ 10 |
+
+- **Big-O** is an upper bound, **Big-Θ** a tight bound, **Big-Ω** a lower bound. In interviews "O" usually means the tight bound of the worst case.
+- **Best, average and worst case** can differ: quicksort is O(n log n) on average, O(n²) in the worst case; hash lookups are O(1) on average, O(n) in the worst case.
+- **Two inputs, two variables:** merging lists of sizes m and n is O(m + n), not O(n). A grid is O(rows × cols).
+
+### Reading the constraints
+
+Interview problems are sized so the intended solution runs in about a second, which in Python is roughly **10⁷ simple operations**. The input limits therefore hint at the intended complexity:
+
+| n up to | Intended complexity | Usual techniques |
+|---|---|---|
+| 10–12 | O(n!), O(2ⁿ · n) | Permutations, backtracking |
+| 20–25 | O(2ⁿ) | Subsets, bitmask DP, meet in the middle (for ~40) |
+| 100–500 | O(n³) | Interval DP, Floyd–Warshall |
+| 1,000–5,000 | O(n²) | 2D DP, pairwise comparisons |
+| 10⁵–10⁶ | O(n log n) or O(n) | Sorting, heaps, binary search, two pointers, hashing |
+| 10⁹ and beyond | O(log n) or O(1) | Binary search on the answer, math |
+
+### Amortized analysis
+
+Some operations are occasionally expensive but cheap **on average over a sequence**. A Python list over-allocates by a constant factor when full (CPython grows by ~1.125×; the textbook model doubles): an append that triggers a resize copies every element, but resizes happen so rarely that n appends cost O(n) in total — **O(1) amortized** per append.
+
+```python
+def appends_with_doubling(n: int) -> int:
+    """Count element copies made by n appends into a dynamic array that doubles when full."""
+    capacity, size, copies = 1, 0, 0
+    for _ in range(n):
+        if size == capacity:
+            copies += size              # resize: copy everything into a twice-as-big array
+            capacity *= 2
+        size += 1
+    return copies
+
+for n in (10, 1_000, 1_000_000):
+    assert appends_with_doubling(n) < 2 * n     # total work stays linear → O(1) amortized each
+```
+
+The same argument explains why the monotonic stack is O(n) despite a `while` loop inside a `for` loop: each element is pushed once and popped at most once, so the inner loop runs at most n times **in total**.
+
+### Recursion: recurrences and the master theorem
+
+A recursive algorithm's cost is a recurrence. Most interview recursions match one of these:
+
+| Recurrence | Example | Complexity |
+|---|---|---|
+| T(n) = T(n/2) + O(1) | Binary search | O(log n) |
+| T(n) = T(n−1) + O(1) | Linked-list recursion, factorial | O(n) |
+| T(n) = 2T(n/2) + O(n) | Merge sort | O(n log n) |
+| T(n) = 2T(n/2) + O(1) | Tree traversal | O(n) |
+| T(n) = 2T(n−1) + O(1) | Naive Fibonacci, all subsets | O(2ⁿ) |
+| T(n) = T(n−1) + O(n) | Selection sort, naive quicksort worst case | O(n²) |
+
+**Master theorem** (for T(n) = a·T(n/b) + O(nᵈ)): compare d with log_b(a).
+- d > log_b(a): the top level dominates → O(nᵈ).
+- d = log_b(a): every level costs the same → O(nᵈ log n) (merge sort: a = 2, b = 2, d = 1).
+- d < log_b(a): the leaves dominate → O(n^log_b(a)).
+
+A quicker rule for recursion trees: **total work = (number of calls) × (work per call)**. Memoized DP is (number of distinct states) × (work per state).
+
+### Space complexity and Python costs
+
+- Count **auxiliary** space (extra memory you allocate) and say whether the output is included.
+- **Recursion uses stack space**: a DFS on a path-shaped tree of 10⁵ nodes is O(n) space — and exceeds Python's default recursion limit of 1,000. Use an explicit stack, or `sys.setrecursionlimit` with care.
+- Hidden costs in Python that interviewers notice:
+  - `x in some_list` is O(n); `x in some_set` is O(1) on average.
+  - Slicing `a[i:j]` copies → O(j − i). Passing slices into recursion silently adds a factor of n.
+  - `s += ch` in a loop can be O(n²) overall; collect pieces in a list and `"".join` once.
+  - `list.pop(0)` and `list.insert(0, x)` are O(n); use `collections.deque`.
+  - Sorting is O(n log n) even when you only need the minimum — use `min()` or a heap.
+
+The [Python interview reference](python.md) lists the cost of every built-in container operation.
+
+
+## Pattern recognition cheat sheet
+
+Read the problem, spot the signal, reach for the technique. When two rows match, the constraints ([Reading the constraints](#reading-the-constraints)) usually decide.
+
+| Signal in the problem | Technique | Where |
+|---|---|---|
+| Sorted array; pair or triple with a target sum | Two pointers | [Pattern 2: Two Pointers](linear.md#pattern-2-two-pointers) |
+| Longest/shortest subarray or substring with a condition | Sliding window | [Pattern 3: Sliding Window](linear.md#pattern-3-sliding-window) |
+| Many range-sum queries; "subarray sum equals k" | Prefix sums (+ hash map of counts) | [Pattern 1: Prefix Sums](linear.md#pattern-1-prefix-sums) |
+| Range queries **with updates** | Fenwick tree / segment tree | [Range queries: Fenwick tree, segment tree, sparse table](advanced.md#range-queries-fenwick-tree-segment-tree-sparse-table) |
+| "Have I seen this?", counts, grouping by a key | Hash map / set | [Hashing](linear.md#hashing) |
+| Sorted input, or "minimum value such that…" monotonic answer | Binary search (on the answer) | [Binary search](binary-search-recursion-backtracking.md#binary-search) |
+| Next greater/smaller element; histogram areas | Monotonic stack | [Monotonic Stack — Next Greater / Smaller](linear.md#monotonic-stack--next-greater--smaller) |
+| Sliding window max/min | Monotonic deque | [Monotonic Deque — Sliding Window Max/Min](linear.md#monotonic-deque--sliding-window-maxmin) |
+| k largest/smallest, merge k sorted, running median | Heap | [Heaps](linkedlist-trees-tries.md#heaps) |
+| All subsets / permutations / combinations; n ≤ 20 | Backtracking | [Recursion and backtracking](binary-search-recursion-backtracking.md#recursion-and-backtracking) |
+| Tree depth, paths, subtree properties | DFS (recursion), tree DP | [Trees and BSTs](linkedlist-trees-tries.md#trees-and-bsts) |
+| Level order, shortest path in an unweighted graph or grid | BFS | [Graphs](graphs.md#graphs-1) |
+| Dependencies, ordering, "can all courses be finished?" | Topological sort | [Topological Sorting](graphs.md#topological-sorting) |
+| Connected groups, merging sets, cycle in an undirected graph | Union-find | [Disjoint Set Union (DSU) / Union-Find](graphs.md#disjoint-set-union-dsu--union-find) |
+| Weighted shortest path | Dijkstra (0-1 BFS if weights are 0/1) | [Shortest Path Algorithms](graphs.md#shortest-path-algorithms), [0-1 BFS](advanced.md#0-1-bfs) |
+| Prefix matching, autocomplete, word search on a board | Trie | [Trie](linkedlist-trees-tries.md#trie) |
+| Intervals: merge, schedule, minimum rooms | Sort + sweep or greedy | [Pattern 1: Interval Scheduling](dp.md#pattern-1-interval-scheduling) |
+| "Number of ways", "min/max cost", overlapping subproblems | Dynamic programming | [Dynamic programming](dp.md#dynamic-programming) |
+| Count integers ≤ N with a digit property | Digit DP | [Digit DP](advanced.md#digit-dp) |
+| n ≤ 20 with a "visited set" in the state | Bitmask DP | [Bitmask & Probability DP](dp.md#bitmask--probability-dp) |
+| n ≈ 40, subset sums | Meet in the middle | [Meet in the middle](advanced.md#meet-in-the-middle) |
+| Pattern occurrence in a text, repeated prefixes | KMP / Z-function / rolling hash | [String matching: KMP, Z-function, Manacher](advanced.md#string-matching-kmp-z-function-manacher) |
+| Pairs that cancel, single unpaired value, subsets as integers | Bit manipulation | [Bit manipulation](advanced.md#bit-manipulation) |
+| Answer "modulo 10⁹ + 7", counting arrangements | Modular arithmetic, nCr | [Modular arithmetic and counting](advanced.md#modular-arithmetic-and-counting) |
+| Floor/ceiling with inserts and deletes | Ordered set (or bisect) | [Ordered sets, balanced BSTs and skip lists](advanced.md#ordered-sets-balanced-bsts-and-skip-lists) |
+| Random sample from a stream; uniform shuffle | Reservoir sampling, Fisher–Yates | [Randomized and streaming algorithms](advanced.md#randomized-and-streaming-algorithms) |
+| Linked list cycle or middle | Fast and slow pointers | [Linked lists](linkedlist-trees-tries.md#linked-lists) |
+
+
+---
+
+## List
 
 Dynamic array (`std::vector`). Contiguous, indexable, mutable.
 
@@ -76,7 +250,7 @@ b = sorted(nums)                  # returns new list, leaves nums alone
 
 ---
 
-## 2. Slicing
+## Slicing
 
 `a[start:stop:step]` — `stop` exclusive. Always returns a **new** list (copy).
 
@@ -95,7 +269,7 @@ Out-of-range slices are safe (clamped); out-of-range **index** raises `IndexErro
 
 ---
 
-## 3. Tuple
+## Tuple
 
 Immutable list. Hashable (if its elements are) → usable as `dict` keys and `set` members.
 
@@ -110,7 +284,7 @@ Use for fixed records, multiple return values, and composite keys: `seen.add((r,
 
 ---
 
-## 4. String
+## String
 
 Immutable sequence of chars. Every "mutation" builds a new string.
 
@@ -122,7 +296,7 @@ s[0], s[-1], s[1:4]          # index / slice like a list
 
 | Method            | Returns                          |
 | ----------------- | -------------------------------- |
-| `s.split(" ")`    | list (split whitespace) |
+| `s.split()` / `s.split(sep)` | list — no arg: split on runs of whitespace, drop empties; with `sep`: split on each exact `sep`, keeping empty strings |
 | `" ".join(lst)`   | string from iterable of strings  |
 | `s.strip()`       | trim both ends (`lstrip/rstrip`) |
 | `s.lower/upper()` | case-folded copy                 |
@@ -138,11 +312,11 @@ ord('a')                 # 97  — for bucket indexing
 chr(97)                  # 'a'
 ```
 
-> **GOTCHA — building strings in a loop is O(n²).** `s += c` copies the whole string each time. Append chars to a `list`, then `"".join(parts)` once → O(n).
+> **GOTCHA — `s += c` in a loop can be O(n²).** Each concat may copy the whole string. CPython often resizes in place, but that's an implementation detail (not in PyPy, not when the string is aliased). Append to a `list` and `"".join(parts)` once → guaranteed O(n).
 
 ---
 
-## 5. Dictionary
+## Dictionary
 
 Hash map (`unordered_map`). O(1) average ops. Insertion-ordered since 3.7.
 
@@ -168,7 +342,7 @@ d[k] = d.get(k, 0) + 1       # frequency count (or use Counter)
 
 > **GOTCHA — `d[k]` on a missing key raises `KeyError`.** Use `.get(k, default)`, `defaultdict`, or `in` first.
 
-### 5.1 defaultdict — auto-initializes missing keys
+### defaultdict — auto-initializes missing keys
 
 ```python
 from collections import defaultdict
@@ -179,12 +353,12 @@ adj   = defaultdict(list)    # graph: adj[u].append(v)
 
 Accessing a missing key **creates** it. To avoid silently growing the dict, read with `.get` instead of `[]`.
 
-### 5.2 Why get/set is O(1)
+### Why get/set is O(1)
 
 A dict is backed by a **hash table**: a flat array of slots. To store `d[k] = v`:
 
 ```
-1. h = hash(k)             # k → big integer  (O(1) for ints/str/tuples)
+1. h = hash(k)             # k → big integer  (O(1) for ints; O(len) for str, then cached; O(size) for tuples, not cached)
 2. i = h % capacity        # fold into a slot index
 3. store (k, v) at slot i
 ```
@@ -246,7 +420,7 @@ Both schemes degrade to **O(n)** if everything collides into one chain/cluster. 
 
 ---
 
-## 6. Set
+## Set
 
 Hash set (`unordered_set`). O(1) membership. Elements must be hashable (no lists/dicts; tuples OK).
 
@@ -270,11 +444,11 @@ a <= b   # subset
 frozenset(x)   # immutable, hashable set — usable as dict key
 ```
 
-A `set` is a `dict` with keys but no values — same hash table, same open-addressing collision handling (see [Why get/set is O(1)](#52-why-getset-is-o1) above). So `x in s` is the O(1) slot lookup, and membership in a list (`x in lst`, O(n)) is the trap it replaces.
+A `set` is conceptually a `dict` with keys but no values — also an open-addressing hash table (its own implementation in CPython: no insertion order, slightly different probing) (see [Why get/set is O(1)](#why-getset-is-o1) above). So `x in s` is the O(1) slot lookup, and membership in a list (`x in lst`, O(n)) is the trap it replaces.
 
 ---
 
-## 7. Deque
+## Deque
 
 Double-ended queue (`collections.deque`). O(1) push/pop at **both** ends — the list's `pop(0)`/`insert(0, x)` are O(n), so use deque for queues.
 
@@ -296,7 +470,7 @@ Used in: **BFS**, **sliding-window maximum** (monotonic queue), bounded history 
 
 ---
 
-## 8. Stack & Queue
+## Stack & Queue
 
 **Stack (LIFO)** — just a list:
 
@@ -318,7 +492,7 @@ q.popleft()       # dequeue   — both O(1)
 
 ---
 
-## 9. Counter
+## Counter
 
 Frequency map built on `dict`. Missing keys read as `0` (no `KeyError`).
 
@@ -346,7 +520,7 @@ Anagram check in one line: `Counter(s) == Counter(t)`.
 
 ---
 
-## 10. Heap (priority queue)
+## Heap (priority queue)
 
 `heapq` — a **min-heap** over a plain list. `heap[0]` is the smallest.
 
@@ -371,12 +545,11 @@ heapq.heappush(h, (priority, item))          # order by tuple
 ```
 
 
-
 > **Top-k pattern:** keep a min-heap of size `k`; push, and `heappop` when `len > k`. The k largest survive in O(n log k).
 
 ---
 
-## 11. Iterables toolkit
+## Iterables toolkit
 
 Work on any iterable — used constantly:
 
@@ -400,7 +573,7 @@ a, b = zip(*pairs)                       # unzip
 
 > `min`/`max` raise on empty input — pass `default=`: `max(nums, default=0)`.
 
-### 11.1 map / filter — transform & keep
+### map / filter — transform & keep
 
 Both return **lazy iterators** — wrap in `list()` to materialize. In practice a comprehension is more readable; reach for these when piping into another consumer.
 
@@ -410,7 +583,7 @@ evens = filter(lambda x: x % 2 == 0, nums)
 nonempty = filter(None, items)           # filter(None, ...) drops falsy values
 ```
 
-### 11.2 all / any — short-circuit boolean over an iterable
+### all / any — short-circuit boolean over an iterable
 
 `all` → True if every element is truthy (vacuously True on empty). `any` → True if at least one is. Both **stop early** at the first decisive element.
 
@@ -425,7 +598,7 @@ if any(word in s for word in banned): ...
 
 ---
 
-## 12. Comprehensions
+## Comprehensions
 
 Faster and clearer than manual loops; the Pythonic default.
 
@@ -440,7 +613,7 @@ Faster and clearer than manual loops; the Pythonic default.
 
 ---
 
-## 13. Lambda
+## Lambda
 
 A `lambda` is an **anonymous function** of one expression — no `def`, no name, no `return` (the expression's value is returned). These two are equivalent:
 
@@ -451,7 +624,7 @@ def f(x): return x * 2       # same thing
 
 Syntax: `lambda <args>: <single expression>`. It can take any args (`lambda x, y: x + y`, `lambda: 0`) but the body must be **one expression** — no statements, loops, or assignments.
 
-### 13.1 The main use: `key=`
+### The main use: `key=`
 
 A `key` function maps each element to the value you want to **sort/compare by**. `lambda` lets you write that inline instead of defining a throwaway named function.
 
@@ -471,7 +644,7 @@ sorted(people, key=lambda x: (x.age, x.name))# age asc, then name A→Z
 
 Same `key=` works in `sorted`, `list.sort`, `min`, `max`, `heapq.nlargest/nsmallest`.
 
-### 13.2 Also seen with map / filter
+### Also seen with map / filter
 
 ```python
 list(map(lambda x: x*x, nums))               # but a comprehension is clearer: [x*x for x in nums]
@@ -482,7 +655,7 @@ list(filter(lambda x: x % 2 == 0, nums))
 
 ---
 
-## 14. Memoization — `functools.cache` / `lru_cache`
+## Memoization — `functools.cache` / `lru_cache`
 
 Wrap a pure function so repeated calls with the same args return a cached result instead of recomputing. This is the one-line way to turn an exponential recursion into a polynomial one (top-down DP).
 
@@ -522,11 +695,11 @@ def solve(grid):
 
 ---
 
-## 15. Python Interview — Language Internals & Gotchas
+## Python Interview — Language Internals & Gotchas
 
 Questions interviewers probe beyond DSA problems — how the language itself works.
 
-### 15.1 `is` vs `==`
+### `is` vs `==`
 
 `==` compares **values** (calls `__eq__`); `is` compares **identity** (same object in memory).
 
@@ -540,13 +713,14 @@ a is a        # True
 # small ints (-5..256) and short strings are cached/interned — `is` can look True by accident
 x = 256; y = 256
 x is y        # True  (cached)
-x = 257; y = 257
-x is y        # False (usually) — never rely on this
+x = 257
+y = 257       # typed on separate REPL lines
+x is y        # False (usually); in one script or one line it can be True — never rely on this
 ```
 
 > Use `is` only for `None` / `True` / `False` singleton checks (`if x is None`). Use `==` for everything else.
 
-### 15.2 Iterators vs iterables
+### Iterators vs iterables
 
 An **iterable** has `__iter__` (can hand out an iterator: `list`, `dict`, `str`, ...). An **iterator** has `__next__` (produces values one at a time, remembers position, raises `StopIteration` when done). Every iterator is an iterable; not every iterable is an iterator.
 
@@ -557,7 +731,7 @@ next(it)                 # 2
 for x in [1, 2, 3]: ...  # `for` calls iter() then next() under the hood
 ```
 
-### 15.3 Generators — `yield`
+### Generators — `yield`
 
 A function with `yield` returns a **generator** (an iterator) instead of running to completion. Each `next()` call resumes right after the last `yield` — state is preserved between calls without storing the whole sequence.
 
@@ -572,10 +746,10 @@ for x in count_up_to(3): print(x)   # 1 2 3, one at a time
 ```
 
 - **Lazy** — values are produced on demand, so `count_up_to(10**9)` runs in O(1) memory, not O(n).
-- A **generator expression** `(x*x for x in nums)` is the lazy counterpart of a list comprehension — same syntax minus the brackets, one value at a time instead of the whole list built up front. Reach for it when you'll iterate once and don't need a list (e.g. piping straight into `sum`/`any`/`all` — see [Iterables toolkit](#11-iterables-toolkit)).
+- A **generator expression** `(x*x for x in nums)` is the lazy counterpart of a list comprehension — same syntax minus the brackets, one value at a time instead of the whole list built up front. Reach for it when you'll iterate once and don't need a list (e.g. piping straight into `sum`/`any`/`all` — see [Iterables toolkit](#iterables-toolkit)).
 - Once exhausted, a generator can't be restarted — call the function again for a fresh one.
 
-### 15.4 `*args` / `**kwargs`
+### `*args` / `**kwargs`
 
 Collect a variable number of positional / keyword arguments into a `tuple` / `dict`.
 
@@ -596,7 +770,7 @@ d = {'a': 1, 'b': 2}
 f(**d)                 # unpacks: f(a=1, b=2)
 ```
 
-### 15.5 Decorators
+### Decorators
 
 A decorator wraps a function to add behavior without changing its code. `@dec` above `def f` is sugar for `f = dec(f)`.
 
@@ -614,11 +788,13 @@ def timer(fn):
 def slow(): ...
 ```
 
-`@cache` / `@lru_cache` (section 14 above) are the decorators you'll actually reach for in interviews.
+`@cache` / `@lru_cache` ([Memoization](#memoization--functoolscache--lru_cache) above) are the decorators you'll actually reach for in interviews.
 
-### 15.6 The GIL (Global Interpreter Lock)
+### The GIL (Global Interpreter Lock)
 
 CPython's GIL lets only **one thread execute Python bytecode at a time**, even on a multi-core machine.
+
+> Since 3.13 there's an optional **free-threaded build** (`python3.13t` / `python3.14t`, PEP 703 and PEP 779) with no GIL, where `threading` does give CPU parallelism. The default build still has the GIL.
 
 | Workload  | Use                       | Why                                                    |
 | --------- | -------------------------- | ------------------------------------------------------- |
@@ -629,7 +805,7 @@ CPython's GIL lets only **one thread execute Python bytecode at a time**, even o
 
 ---
 
-## 16. Gotchas worth memorizing
+## Gotchas worth memorizing
 
 ```python
 # Integer vs float division
@@ -654,7 +830,7 @@ a, b = b, a
 best = float('inf'); worst = float('-inf')
 ```
 
-### 16.1 Pass by value or reference?
+### Pass by value or reference?
 
 Neither, exactly — Python passes **the reference, by value** (often called *call by object reference* or *call by sharing*). Every variable is a **name** pointing at an object; assignment binds a name to an object, it never copies the object. When you call `f(x)`, the parameter becomes a *second name* for the very same object `x` points to.
 
