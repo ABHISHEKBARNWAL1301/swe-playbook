@@ -2,18 +2,40 @@
 
 Study notes and curriculum material covering Python, data structures & algorithms, and system design — used as a revision reference and as teaching material.
 
+Every file stands on its own: no chapter numbers, its own table of contents, and links between files where topics connect.
+
 ## Structure
 
-### [DSA/](DSA/) — Data Structures & Algorithms
+### [Design/](Design/) — System design (HLD + LLD)
 
-- [dsa-interview-guide.md](DSA/dsa-interview-guide.md) — **DSA book**: how to approach a problem, complexity analysis and reading constraints, recursion and backtracking, *arrays* (prefix sums, two pointers, sliding window, Kadane's, 2D matrix), *strings*, *hashing*, *sorting*, *binary search*, *stacks and queues* (monotonic stack/deque), *linked lists*, *trees and BSTs*, *tries*, *heaps*, *graphs* (BFS/DFS, topological sort, union-find, shortest paths, MST, SCC), *greedy*, *dynamic programming* (linear, LIS, knapsack, string, state machine, interval, game, grid, tree, bitmask), space-efficient structures (Bloom filters, GeoHash, Merkle trees), and **advanced topics**: bit manipulation, math and number theory, KMP/Z/Manacher, Fenwick and segment trees, sparse tables, 0-1 BFS, A*, Euler paths, binary lifting, max flow, digit DP, meet in the middle, ordered sets and skip lists, randomized and streaming algorithms — ending with a pattern-recognition cheat sheet. Every pattern ends with its problems: a one-line statement, then either a worked solution (✅) or an empty slot to fill in (⬜)
-- [python.md](DSA/python.md) — **Python interview reference**: containers and their complexity, hash-table internals, `functools.cache`, and language internals (GIL, generators, decorators, gotchas)
+- [fundamentals.md](Design/fundamentals.md) — what the bar looks like, the 45-minute framework, estimation, presenting a system you built, common mistakes
+- [networking.md](Design/networking.md) — OSI/TCP-IP, TLS, DNS, HTTP, load balancing, proxies, gateways, service discovery, CDN
+- [api-design.md](Design/api-design.md) — REST, gRPC, GraphQL, pagination, idempotency, versioning, real-time APIs
+- [caching-and-search.md](Design/caching-and-search.md) — caching, search and inverted indexes, special data structures
+- [databases.md](Design/databases.md) — SQL, relational internals, NoSQL modeling, replication, sharding, storage types
+- [distributed-systems.md](Design/distributed-systems.md) — consistency, consensus, distributed transactions and locks, messaging and streams
+- [reliability-security-ops.md](Design/reliability-security-ops.md) — resilience, security, observability, architecture and deployment
+- [hld-problems.md](Design/hld-problems.md) — classic HLD problems with full solutions (URL shortener, chat, feed, Uber, Kafka, …)
+- [ai-engg.md](Design/ai-engg.md) — LLMs, prompting, tool calling, agents, MCP, RAG, evals, serving, cost, safety
+- [ai-system-design.md](Design/ai-system-design.md) — GenAI system design approach and problems (chatbot, RAG Q&A, support agent, coding agent, LLM gateway, recsys)
+- [lld-oop.md](Design/lld-oop.md) — LLD round, OOP, UML, SOLID, modeling, design patterns, machine-coding layout
+- [lld-problems.md](Design/lld-problems.md) — machine-coding problems with runnable solutions (parking lot, Splitwise, elevator, LRU/LFU, …)
+- [concurrency.md](Design/concurrency.md) — threads, locks, asyncio, the LeetCode concurrency set, thread-safe designs
+- [os.md](Design/os.md) — processes, scheduling, memory, file systems, I/O, IPC
+- [devops.md](Design/devops.md) — cloud, DNS, SSH, reverse proxies, TLS, Docker, deployment
 
-### [SystemDesign/](SystemDesign/) — System Design
+### [DSA/](DSA/) — Data structures & algorithms
 
-- [hld-interview-guide.md](SystemDesign/hld-interview-guide.md) — **High-level design**: interview framework, estimation, networking (OSI/TCP-IP, TLS, DNS), API design, load balancing, CDN, caching, SQL internals, NoSQL modeling, replication, sharding, distributed systems (incl. cross-server concurrency), messaging, search, reliability, security, observability, 26 design problems with full solutions, and **GenAI engineering** (LLM fundamentals, prompting, tool calling, agents, MCP, RAG, evaluation, serving, cost, safety, GenAI system design)
-- [lld-interview-guide.md](SystemDesign/lld-interview-guide.md) — **Low-level design / machine coding**: OOP, UML, SOLID, design patterns with code, 25 problems with runnable solutions (parking lot, LRU/LFU, BookMyShow, Splitwise, elevator, rate limiter, …), and **concurrency** (threads, GIL, locks, deadlock, asyncio, multiprocessing, the LeetCode concurrency set, 12 thread-safe design problems)
-- [devops.md](SystemDesign/devops.md) — reverse proxies, Docker, and related DevOps notes
+- [linear.md](DSA/linear.md) — arrays, strings, hashing, sorting, stacks, queues
+- [linkedlist-trees-tries.md](DSA/linkedlist-trees-tries.md) — linked lists, trees and BSTs, tries, heaps
+- [binary-search-recursion-backtracking.md](DSA/binary-search-recursion-backtracking.md) — binary search, recursion, backtracking
+- [graphs.md](DSA/graphs.md) — BFS/DFS, topological sort, union-find, shortest paths, MST, SCC
+- [dp.md](DSA/dp.md) — greedy and dynamic programming
+- [advanced.md](DSA/advanced.md) — Bloom filters/GeoHash/Merkle trees, bit tricks, math, KMP/Z/Manacher, Fenwick/segment trees, advanced graphs and DP, ordered sets, randomized algorithms
+- [python.md](DSA/python.md) — start here: how to approach a problem, complexity analysis, pattern cheat sheet, and the Python reference (containers, complexity, language internals)
+- [dsa-tracker.xlsx](DSA/dsa-tracker.xlsx) — progress tracker for all 140 Blind 75 + LeetCode 75 problems: mark Todo/Done, bookmark, add notes; the Summary sheet shows % done per topic
+
+DSA problem lists only cover Blind 75 + LeetCode 75. Each pattern has a template, at least one worked question (✅), and a checklist of the rest to solve (⬜).
 
 ## Usage
 
