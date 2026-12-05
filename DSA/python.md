@@ -62,7 +62,7 @@ How to approach DSA problems, complexity analysis and the pattern cheat sheet, p
 - [graphs.md](graphs.md): BFS/DFS, topological sort, union-find, shortest paths, MST, SCC.
 - [dp.md](dp.md): greedy and dynamic programming.
 - [advanced.md](advanced.md): Bloom filters, geohash, Merkle trees, bit tricks, number theory, string matching, range queries, advanced graphs and DP, ordered sets, randomized algorithms.
-- [dsa-tracker.xlsx](dsa-tracker.xlsx): 476 problems: the 140 Blind 75 + LeetCode 75 problems in these notes plus 336 more (List = Other), each with topic, pattern, difficulty and file. Mark Todo/Done as you solve them.
+- [dsa-tracker.xlsx](dsa-tracker.xlsx): 476 problems: the 140 Blind 75 + LeetCode 75 problems in these notes plus 336 more, each with topic, pattern, difficulty and file. Mark Todo/Done as you solve them; ⭐ in Revisit marks ones to come back to.
 
 Each pattern section follows the same arc: the idea → a template → variants → problems. Problem lists only cover **Blind 75 + LeetCode 75**: each pattern shows at least one worked question, and the rest sit in a **To solve:** checklist. Every problem has a one-line statement and a LeetCode link. ✅ means it has a worked solution (my own accepted NeetCode submission, lightly cleaned, plus the idea and complexity); ⬜ means not solved yet, with a hint where one helps. ⭐ marks the ~60 most-asked problems: do those first. Each problem lives under the one pattern it teaches best; other sections link to it. Solve the problems; reading templates alone doesn't stick.
 

@@ -33,7 +33,7 @@ Every file stands on its own: no chapter numbers, its own table of contents, and
 - [dp.md](DSA/dp.md) — greedy and dynamic programming
 - [advanced.md](DSA/advanced.md) — Bloom filters/GeoHash/Merkle trees, bit tricks, math, KMP/Z/Manacher, Fenwick/segment trees, advanced graphs and DP, ordered sets, randomized algorithms
 - [python.md](DSA/python.md) — start here: how to approach a problem, complexity analysis, pattern cheat sheet, and the Python reference (containers, complexity, language internals)
-- [dsa-tracker.xlsx](DSA/dsa-tracker.xlsx) — progress tracker for 476 problems: the 140 Blind 75 + LeetCode 75 problems from the notes plus 336 more for extra practice (filter the List column): mark Todo/Done, bookmark, add notes; the Summary sheet shows % done per topic
+- [dsa-tracker.xlsx](DSA/dsa-tracker.xlsx) — progress tracker for 476 problems: the 140 Blind 75 + LeetCode 75 problems from the notes plus 336 more for extra practice: mark Todo/Done (row turns green), ⭐ Revisit (most-asked start starred), add notes; the Summary sheet shows % done per topic
 
 DSA problem lists only cover Blind 75 + LeetCode 75. Each pattern has a template, at least one worked question (✅), and a checklist of the rest to solve (⬜).
 
